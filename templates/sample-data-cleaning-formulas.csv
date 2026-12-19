@@ -1,0 +1,8 @@
+Category,Raw Input Example,Target Output Example,Recommended Formula,Platform
+Text Cleaning,"  ACME Corporation ","ACME Corporation","=TRIM(A2)",Universal
+Text Cleaning,"contact@company.com","company.com","=MID(A2, FIND(""@"", A2) + 1, LEN(A2))",Universal
+Text Cleaning,"(555) 019-2834","5550192834","=REGEXREPLACE(A2, ""[^0-9]"", """")",Google Sheets
+Lookup,SKU-9921,Widget Alpha,"=XLOOKUP(A2, Products!A:A, Products!B:B, ""Unknown"")",Modern
+Aggregation,Q1 Enterprise Total,$45000,"=SUMIFS(Sales!C:C, Sales!A:A, ""Enterprise"", Sales!B:B, ""<=2026-03-31"")",Universal
+Date Logic,2026-04-15,30 Business Days Ahead,"=WORKDAY(A2, 30, Holidays!A2:A10)",Universal
+Error Trap,Division by zero,0.00,"=IFERROR(A2 / B2, 0)",Universal
